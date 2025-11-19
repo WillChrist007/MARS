@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SOP Marketing BCA Insurance - Panduan & Quiz</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+<style>
+/* --- 1. THEME & GLOBAL STYLES (PROFESSIONAL LOOK) --- */
+:root{
+    --bg:#ffffff; /* Pure white background */
+    --card:#fff;
+    --muted:#64748b; /* Slate grey for subtle text */
+    --accent:#0033a0; /* Biru BCA Corporate */
+    --accent-dark:#00226b; 
+    --accent-light:#e5f0ff; /* Very light blue */
+    --success:#15803d; /* Darker green for corporate success */
+    --danger:#b91c1c; /* Darker red */
+    --border:#cbd5e1; /* Light grey border */
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.06);
+}
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Professional Sans-Serif */
+    background:var(--bg);
+    margin:0;
+    color:#1e293b;
+    line-height:1.6;
+}
+.wrap{
+    max-width:1200px;
+    margin:20px auto;
+    padding:18px;
+    display: flex;
+    flex-direction: column;
+    position: relative; 
+    z-index: 2;
+}
+header{display:flex;gap:20px;align-items:center;margin-bottom:20px;padding-bottom:15px;border-bottom:3px solid var(--accent-light); width: 100%;}
+.header-logo{height:45px;width:auto;} /* Slightly larger logo */
+h1{margin:0;font-size:32px;color:var(--accent-dark);font-weight:700;letter-spacing: -0.5px;}
+.muted{color:var(--muted);font-size:15px;margin-top:6px;}
+
+/* --- 2. LAYOUT & NAVIGATION --- */
+.content-wrapper{
+    display: flex;
+    width: 100%;
+    gap: 25px;
+}
+nav.side{
+    background:var(--card);
+    padding:20px;
+    border-radius:6px; /* Sharper, more corporate corner */
+    border:1px solid var(--border);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    min-width: 300px; 
+    height: fit-content;
+    z-index: 10;
+}
+@media (min-width: 1025px) {
+    nav.side {
+        position: sticky; 
+        top: 20px; 
+        align-self: flex-start; 
+    }
+}
+@media(max-width: 1024px){
+    .content-wrapper{flex-direction: column;}
+    nav.side{width: auto; order: -1; position: static;}
+}
+
+.nav-section-title{
+    font-size:16px;
+    font-weight:700;
+    color:var(--accent);
+    margin:20px 0 10px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.navlink{
+    display:block;
+    padding:12px 15px;
+    border-radius:4px;
+    color:#1e293b;
+    text-decoration:none;
+    margin-bottom:4px;
+    transition: background 0.2s;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navlink:hover{background:var(--accent-light);}
+.navlink.active{background:var(--accent);color:#fff;font-weight:600;box-shadow: 0 1px 3px rgba(0, 51, 160, 0.4);}
+.navlink.active:hover {background: var(--accent-dark);} /* Darker blue on hover active */
+
+/* Icon Styling - Using Material Icons */
+.navlink .material-icons {
+    font-size: 18px;
+    min-width: 20px;
+    text-align: center;
+    color: inherit; /* Inherits color from parent (white if active, black if not) */
+}
+
+.summary-box{
+    margin-top:15px;
+    background:#e5f0ff; /* Light blue info box */
+    padding:15px;
+    border-radius:6px;
+    border:1px solid #93c5fd;
+    font-size:14px;
+    font-weight: 600;
+}
+
+/* --- 3. MAIN CONTENT AREA (NO BACKGROUND PATTERN) --- */
+main{
+    background: var(--card);
+    padding:30px; 
+    border-radius:6px;
+    border:1px solid var(--border);
+    box-shadow: var(--shadow);
+    min-height:70vh;
+    flex-grow: 1; 
+    z-index: 2; 
+}
+.section{margin-bottom:40px;padding-left:0;}
+h2{
+    font-size:26px;
+    margin-top:0;
+    color:var(--accent-dark);
+    border-bottom:2px solid var(--border); 
+    padding-bottom:12px;
+    margin-bottom:25px;
+    font-weight:700;
+}
+h3 {
+    font-size: 19px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+li.item{list-style: none; margin-bottom: 12px;}
+li.item label {
+    display: flex;
+    align-items: flex-start; 
+    gap: 15px;
+    padding: 12px 18px;
+    border-radius: 4px;
+    background: #f8fafc; 
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    line-height: 1.5;
+}
+li.item label:hover {
+    background: var(--accent-light);
+}
+li.item label > input {
+    margin-top: 3px; 
+    transform: scale(1.1);
+    flex-shrink: 0;
+}
+li.item strong {
+    font-weight: 500; 
+    color: #1e293b;
+}
+
+/* --- 4. BADGES (Clearer Corporate Labeling) --- */
+.badge{
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:600;
+    margin-right:10px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+    min-width: 60px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+.badge.wajib{background:#fef3c7;color:#a16207; border-color: #fcd34d;} /* Gold/Yellow */
+.badge.filter{background:#e0f2f1;color:#0f766e; border-color: #2dd4bf;} /* Teal */
+.badge.komersial{background:#eef2ff;color:#4338ca; border-color: #818cf8;} /* Indigo */
+.badge.escalate{background:#fee2e2;color:#dc2626; border-color: #fca5a5;} /* Soft Red */
+
+/* --- 5. PROGRESS BAR (Sleek and Corporate) --- */
+.progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    position: sticky;
+    top: 0; 
+    background: var(--card); 
+    border-bottom: 1px solid var(--border);
+    z-index: 5; 
+    margin: -30px -30px 0 -30px; 
+    padding: 15px 30px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08); 
+}
+.progress{flex:1;height:12px;background:#e2e8f0; border-radius:6px;overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);}
+.progress > i{display:block;height:100%;background:var(--success);width:0%;transition:width 400ms ease; position: relative; border-radius: 6px;}
+.progress-num{min-width:110px;text-align:right;font-weight:700;color:var(--accent); font-size: 16px;}
+
+/* --- 6. BUTTON STYLES (Corporate Action) --- */
+.btn-reset{
+    background:#e0f2f7; /* Light greyish blue */
+    color:var(--danger);
+    padding:10px 18px;
+    border-radius:4px;
+    border:1px solid #a8b0c0;
+    cursor:pointer;
+    font-weight:600;
+    margin-top:20px;
+    transition: background 0.3s, border-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-size: 14px;
+}
+.btn-reset:hover{background:#dbe9f0; border-color: #8894a8;}
+
+.btn-next {
+    background: var(--accent);
+    color: #fff;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 30px;
+    transition: background 0.3s, box-shadow 0.3s;
+    box-shadow: 0 3px 0 var(--accent-dark); 
+    transform: translateY(0);
+}
+.btn-next:hover:not(:disabled) {
+    background: var(--accent-dark);
+    box-shadow: 0 1px 0 var(--accent-dark);
+    transform: translateY(2px);
+}
+.btn-next:disabled { 
+    background: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+    color: #999;
+    transform: translateY(0);
+}
+
+/* --- 7. QUIZ STYLES (Clean and Focused) --- */
+.quiz-question {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 6px;
+    transition: border-left 0.3s;
+}
+.quiz-question p {
+    font-weight: 600;
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 17px;
+}
+.quiz-options label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    background: #f8faff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s;
+    border: 1px solid #e0e7f1;
+}
+.quiz-options label:hover {
+    background: #e5f0ff;
+}
+.quiz-options input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.1);
+}
+#quizResult {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.result-pass {
+    background: #dcfce7;
+    color: var(--success);
+    border: 3px solid var(--success);
+}
+.result-fail {
+    background: #fee7e6;
+    color: var(--danger);
+    border: 3px solid var(--danger);
+}
+.correct-answer-feedback { 
+    background-color: #f0fdf4; 
+    border: 1px solid #bbf7d0;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-weight: 500;
+    color: var(--success);
+    font-size: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <img src="bca_insurance_logo.png" alt="Logo BCA Insurance" class="header-logo">
+    <div>
+      <h1 id="pageTitle">MARS (MARKETING ACCEPTANCE READINESS SYSTEM)</h1>
+      <div class="muted" id="pageSubtitle">Panduan Cepat dan Uji Kompetensi Prosedur Wajib (Edisi September 2024).</div>
+    </div>
+  </header>
+
+  <div class="content-wrapper">
+    <nav class="side" id="sideNav">
+            <div id="navSOP">
+        <div class="nav-section-title" style="margin-top:0px;">PROSEDUR AKSEPTASI STANDAR</div>
+        <a class="navlink" href="#informasi-penting" data-target="sopContainer"><i class="material-icons">info</i> 0. Informasi Dasar (Prinsip Wajib)</a>
+        <a class="navlink" href="#tahap-1" data-target="sopContainer"><i class="material-icons">person_add</i> 1. Inisiasi Klien & Data Dasar</a>
+        <a class="navlink" href="#tahap-2" data-target="sopContainer"><i class="material-icons">search</i> 2. Evaluasi Risiko & Kelengkapan Teknis</a>
+        <a class="navlink" href="#tahap-3" data-target="sopContainer"><i class="material-icons">monetization_on</i> 3. Batasan Akuisisi & Negosiasi Premi</a>
+        <a class="navlink" href="#tahap-4" data-target="sopContainer"><i class="material-icons">autorenew</i> 4. Review Perpanjangan & Survey</a>
+        <a class="navlink" href="#tahap-5" data-target="sopContainer"><i class="material-icons">send</i> 5. Final Submisi ke Underwriting</a>
+
+        <div class="nav-section-title" style="margin-top:25px;">STATUS KASUS (CHECKLIST)</div>
+        <div class="summary-box">
+          <div>**Penyelesaian Tugas Akseptasi:** <span id="summary-percent" style="font-weight:700; color:var(--accent);">0%</span></div>
+          <div class="muted" style="margin-top:5px;">
+            Selesaikan **22 Item Wajib** untuk membuka Kunci Uji Kompetensi.
+          </div>
+        </div>
+        <button id="btnReset" class="btn-reset"><i class="material-icons" style="font-size: 16px;">restart_alt</i> Reset Progress </button>
+      </div>
+
+            <div id="navFocus">
+        <div class="nav-section-title" style="margin-top:25px;">FOKUS MATERI PENTING</div>
+        <a class="navlink" href="#" data-target="focusContainer" data-anchor="fokus-struktur"><i class="material-icons">corporate_fare</i> 1. Struktur & Peran Krusial</a>
+        <a class="navlink" href="#" data-target="focusContainer" data-anchor="fokus-akuisisi"><i class="material-icons">money_off</i> 2. Batas Akuisisi & Diskon</a>
+        <a class="navlink" href="#" data-target="focusContainer" data-anchor="fokus-lossratio"><i class="material-icons">trending_down</i> 3. Loss Ratio & Review Polis</a>
+      </div>
+      
+            <div id="navDownload">
+        <div class="nav-section-title" style="margin-top:25px;">DOKUMEN PENDUKUNG</div>
+        <a class="navlink" href="uploaded:SE-DIR-011-09-24-Pedoman-Akseptasi-2024 (1).pdf" target="_blank"><i class="material-icons">article</i> Pedoman Akseptasi Resmi</a>
+        <a class="navlink" href="uploaded:Paper_BDP16_Reynaldi Christianto_24-102271.pdf" target="_blank"><i class="material-icons">group</i> Struktur Divisi Marketing</a>
+      </div>
+
+    </nav>
+
+    <main id="mainContent">
+      
+
+      <div id="focusContainer" style="display:none;">
+          <h2><i class="material-icons" style="vertical-align: sub; margin-right: 5px;">lightbulb</i> Poin Penting: Peran & Batasan Marketing</h2>
+          <div class="muted">Ringkasan ini diambil dari **Pedoman Akseptasi Resmi** dan **Struktur Divisi Marketing** untuk membantu Anda fokus pada poin-poin terpenting.</div>
+
+          <section id="fokus-struktur" class="section">
+              <h3>1. Struktur dan Peran Utama Divisi Marketing</h3>
+              <p>Divisi Marketing dipimpin oleh Direktur Pemasaran. Peran utama Divisi Marketing adalah:</p>
+              <ul>
+                  <li>**Memperkenalkan produk** asuransi umum BCA Insurance (Asuransi Harta Benda, Kendaraan, Kecelakaan Diri) kepada calon nasabah.</li>
+                  <li>**Menjalin relasi** dengan mitra bisnis (Bank, Broker, Agent, Travel Agent).</li>
+                  <li>Bertindak sebagai **penghubung** antara nasabah dan tim internal, terutama Underwriting dan Klaim.</li>
+              </ul>
+              <p>Unit kerja Marketing terbagi berdasarkan segmentasi: **Personal, Komersil, Digital, Cabang, Pengembangan & Strategi Bisnis,** dan **Surveyor Penutupan.**</p>
+          </section>
+
+          <section id="fokus-akuisisi" class="section">
+              <h3>2. Batasan Akuisisi (Diskon & Komisi)</h3>
+              <p>Akuisisi adalah bentuk potongan tarif premi dalam bentuk **diskon, komisi, dan/atau bentuk lainnya** yang diberikan untuk membantu perolehan bisnis.</p>
+              <ul>
+                  <li>**Batasan Umum:** Biaya Akuisisi yang ditawarkan kepada nasabah atau pihak ketiga harus mengikuti batasan maksimum yang ditetapkan di Pedoman Akseptasi.</li>
+                  <li>**Contoh Khusus (Asuransi Mesin):** Biaya akuisisi maksimum yang diperbolehkan adalah **15% hingga 25%** dari premi.</li>
+                  <li>**Tugas Marketing:** Pastikan negosiasi diskon tidak melebihi batasan ini. Jika melebihi, wajib **eskalsi/lapor ke Manager/Underwriting.**</li>
+              </ul>
+          </section>
+
+          <section id="fokus-lossratio" class="section">
+              <h3>3. Ketentuan Perpanjangan Polis & Loss Ratio Wajib</h3>
+              <p>Tugas Marketing adalah memastikan perpanjangan polis sesuai ketentuan limit yang berlaku. Fokus pada riwayat kerugian (*Loss History*) dan histori pembayaran premi:</p>
+              <ul>
+                  <li>**Loss Ratio < 50% (Sangat Baik):** Jika *Loss Ratio Account* di bawah 50% dan histori pembayaran baik, polis dapat diperpanjang. **Disarankan** untuk melakukan **Review T/C** (Tarif, *Deductible*, atau penambahan *Warranty*/Batasan) untuk menjaga profitabilitas dan mengamankan bisnis.</li>
+                  <li>**Loss Ratio > 100% (Risiko Tinggi):** Jika *Loss Ratio Account* di atas 100% dan histori pembayaran baik, perpanjangan polis **HARUS** meminta persetujuan **Executive Underwriting & Treaty** terlebih dahulu.</li>
+              </ul>
+          </section>
+          
+          <button id="backToSOPFromFocus" class="btn-next" style="width: auto; margin-top: 20px;"><i class="material-icons">arrow_back</i> Kembali ke SOP Checklist</button>
+      </div>
+            <div id="sopContainer">
+        <div class="progress-wrap">
+          <div>**Status Kelengkapan Checklist (22 Item):**</div>
+          <div class="progress"><i></i></div>
+          <div class="progress-num" id="globalPercent">0% (0/22)</div>
+        </div>
+
+                <section id="informasi-penting" class="section">
+          <h2>Tahap 0: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">policy</i> Prinsip Dasar dan Struktur Wajib Tahu</h2>
+          <details open>
+            <summary>Prinsip Utama dan Divisi yang Harus Dikenal</summary>
+            <ul class="check" id="list-tahap0">
+              <li class="item"><label><input type="checkbox" data-key="m0-1"> <span class="badge wajib">DIVISI</span> <strong>Marketing terbagi menjadi unit Personal, Komersil, Digital, dan Cabang. Pahami alur kasus untuk setiap unit.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m0-2"> <span class="badge filter">PRINSIP UW</span> <strong>Prinsip Akseptasi: Cek Legalitas, Okupasi, Lokasi, dan Riwayat Klaim (Loss History). Jika salah satu bermasalah, segera eskalkan.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m0-3"> <span class="badge wajib">PRODUK INTI</span> <strong>Produk utama BCA Insurance adalah Asuransi Harta Benda (Asuransi Harta Benda), Kendaraan Bermotor, dan Kecelakaan Diri. Fokus pada produk inti ini.</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="tahap-1" class="section">
+          <h2>Tahap 1: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">contact_mail</i> Inisiasi Klien & Data Dasar</h2>
+          <details open>
+            <summary>Apa yang Harus Dilakukan Saat Kontak Pertama dengan Calon Nasabah</summary>
+            <ul class="check" id="list-tahap1">
+              <li class="item"><label><input type="checkbox" data-key="m1-1"> <span class="badge wajib">IDENTIFIKASI</span> <strong>Tentukan Jenis Nasabah (Pribadi/Korporasi/Cabang) untuk rute pengajuan yang benar.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m1-2"> <span class="badge wajib">DATA KUNCI</span> <strong>Tanyakan Produk yang diinginkan dan Nilai Pertanggungan (TSI) yang diusulkan.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m1-3"> <span class="badge wajib">LEGALITAS (KYC)</span> <strong>Pastikan keabsahan/legalitas calon nasabah (*Know Your Client*).</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m1-4"> <span class="badge wajib">DATA KUNCI</span> <strong>Dapatkan Alamat Lengkap (Obyek yang diasuransikan) yang akurat.</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="tahap-2" class="section">
+          <h2>Tahap 2: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">verified_user</i> Evaluasi Risiko & Kelengkapan Teknis</h2>
+          <details open>
+            <summary>Data Teknis WAJIB yang Menentukan Boleh/Tidak Boleh Diasuransikan</summary>
+            <ul class="check" id="list-tahap2">
+              <li class="item"><label><input type="checkbox" data-key="m2-1"> <span class="badge wajib">OKUPASI</span> <strong>Catat Kegiatan Obyek (misal: pabrik garmen) dan Kegiatan Sekeliling (Penting!).</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m2-2"> <span class="badge wajib">LOSS HISTORY</span> <strong>Minta Riwayat Klaim (Loss History) nasabah minimal 3 tahun terakhir (WAJIB).</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m2-3"> <span class="badge wajib">FOTO VISUAL</span> <strong>Ambil/minta Foto Obyek Risiko (minimal 4 sisi luar & dalam) agar UW bisa menilai kondisi fisik.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m2-4"> <span class="badge filter">TOLAK / REJECT</span> <strong>Cek Okupasi Tolak (REJECT) di Lampiran Pedoman. Jika termasuk, TOLAK HALUS.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m2-5"> <span class="badge filter">RISIKO TINGGI</span> <strong>Jika Risiko Sangat Tinggi (Non-Risk Appetite), segera Lapor Underwriting untuk Survey Wajib.</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="tahap-3" class="section">
+          <h2>Tahap 3: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">paid</i> Batasan Akuisisi & Negosiasi Premi</h2>
+          <details>
+            <summary>Batas Kewenangan Marketing Saat Menawarkan Harga/Premi</summary>
+            <ul class="check" id="list-tahap3">
+              <li class="item"><label><input type="checkbox" data-key="m3-1"> <span class="badge komersial">DISKON</span> <strong>Diskon Komisi (Akuisisi/Potongan Harga) yang ditawarkan Maksimum 15%-25% (Lihat batas maksimal di Pedoman).</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m3-2"> <span class="badge komersial">RISIKO SENDIRI</span> <strong>Jelaskan *Deductible* (Risiko Sendiri/Potongan Klaim) dan pastikan nilainya sesuai aturan minimum.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m3-3"> <span class="badge escalate">PENTING</span> <strong>Jika nasabah minta Diskon/Komisi melebihi batas atau kasus Aneh, segera Laporkan ke Manager (Escalation).</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="tahap-4" class="section">
+          <h2>Tahap 4: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">history</i> Review Perpanjangan & Survey</h2>
+          <details>
+            <summary>Prosedur Tambahan untuk Perpanjangan Polis & Risiko Khusus</summary>
+            <ul class="check" id="list-tahap4">
+              <li class="item"><label><input type="checkbox" data-key="m4-1"> <span class="badge escalate">LOSS RATIO</span> <strong>Cek Riwayat Kerugian (*Loss Ratio*): Jika Total Klaim Jauh Lebih Besar dari Premi (>100%), butuh persetujuan Executive Underwriting.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m4-2"> <span class="badge wajib">REVIEW T/C</span> <strong>Jika Loss Ratio Sangat Kecil (<50%) dan pembayaran lancar, usulkan Review Harga/Batasan (T/C) untuk pengamanan.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m4-3"> <span class="badge wajib">SURVEY WAJIB</span> <strong>Jika risiko atau nilai pertanggungan besar, segera Koordinasi Survey dengan tim Surveyor Penutupan.</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="tahap-5" class="section">
+          <h2>Tahap 5: <i class="material-icons" style="vertical-align: sub; margin-right: 5px;">done_all</i> Final Submisi ke Underwriting</h2>
+          <details>
+            <summary>Langkah Terakhir untuk Mendapatkan Akseptasi Polis</summary>
+            <ul class="check" id="list-tahap5">
+              <li class="item"><label><input type="checkbox" data-key="m5-1"> <span class="badge wajib">DOKUMEN LENGKAP</span> <strong>Pastikan Surat Permohonan Polis (SPPA/SPPP) dan semua data pendukung sudah lengkap, benar, dan ditandatangani.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m5-2"> <span class="badge wajib">INPUT SISTEM</span> <strong>Input semua data teknis yang sudah dikumpulkan ke sistem IBOS / FORME (atau sistem pengajuan resmi) dengan akurat.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m5-3"> <span class="badge wajib">SUBMIT</span> <strong>Lakukan Submit Pengajuan melalui sistem/email resmi ke Underwriting.</strong> </label></li>
+              <li class="item"><label><input type="checkbox" data-key="m5-4"> <span class="badge wajib">FOLLOW UP</span> <strong>Terus Monitor Status Akseptasi di Underwriting hingga polis diterbitkan atau ditolak.</strong> </label></li>
+            </ul>
+          </details>
+        </section>
+    
+        <button id="goToQuiz" class="btn-next" disabled><i class="material-icons">lock</i> Uji Kompetensi Akseptasi (0% Belum Tuntas)</button>
+      </div> 
+      <div id="quizContainer" style="display:none;">
+        <h2><i class="material-icons" style="vertical-align: sub; margin-right: 5px;">quiz</i> Uji Kompetensi Wajib Marketing (Minimal 80%)</h2>
+        <div class="muted">Anda harus menjawab minimal **16 dari 20** pertanyaan dengan benar untuk dinyatakan **LULUS** dan memenuhi kompetensi dasar.</div>
+        
+        <form id="quizForm" style="margin-top: 20px;">
+          <div class="quiz-question" data-q="q1"><p>1/20: Loss Ratio Account berapakah yang disarankan untuk dilakukan *Review T/C* (Rate/Deductible) saat perpanjangan polis?</p><div class="quiz-options"><label><input type="radio" name="q1" value="A"> A. Di atas 100%</label><label><input type="radio" name="q1" value="B"> B. Di bawah 50%</label><label><input type="radio" name="q1" value="C"> C. Antara 50%-80%</label><label><input type="radio" name="q1" value="D"> D. Tepat 0%</label></div></div>
+          <div class="quiz-question" data-q="q2"><p>2/20: Perpanjangan polis dengan Loss Ratio di atas 100% harus mendapatkan persetujuan dari siapa?</p><div class="quiz-options"><label><input type="radio" name="q2" value="A"> A. Kepala Divisi Marketing</label><label><input type="radio" name="q2" value="B"> B. Executive Underwriting & Treaty</label><label><input type="radio" name="q2" value="C"> C. Manager Klaim</label><label><input type="radio" name="q2" value="D"> D. Surveyor Penutupan</label></div></div>
+          <div class="quiz-question" data-q="q3"><p>3/20: Berapa batas maksimum biaya akuisisi (diskon, komisi) untuk Asuransi Mesin?</p><div class="quiz-options"><label><input type="radio" name="q3" value="A"> A. Maksimum 5%</label><label><input type="radio" name="q3" value="B"> B. Maksimum 10%</label><label><input type="radio" name="q3" value="C"> C. 15%-25%</label><label><input type="radio" name="q3" value="D"> D. Tidak ada batasan</label></div></div>
+          <div class="quiz-question" data-q="q4"><p>4/20: Tiga divisi utama yang saling terhubung di BCA Insurance (Marketing, Underwriting) adalah?</p><div class="quiz-options"><label><input type="radio" name="q4" value="A"> A. Aktuari</label><label><input type="radio" name="q4" value="B"> B. Klaim</label><label><input type="radio" name="q4" value="C"> C. Keuangan</label><label><input type="radio" name="q4" value="D"> D. IT</label></div></div>
+          <div class="quiz-question" data-q="q5"><p>5/20: Unit kerja Divisi Marketing BCA Insurance terbagi menjadi Personal, Komersil, Digital, dan...</p><div class="quiz-options"><label><input type="radio" name="q5" value="A"> A. Partnership</label><label><input type="radio" name="q5" value="B"> B. Syariah</label><label><input type="radio" name="q5" value="C"> C. Cabang</label><label><input type="radio" name="q5" value="D"> D. Broker</label></div></div>
+          <div class="quiz-question" data-q="q6"><p>6/20: Riwayat Klaim (*Loss History*) nasabah wajib diminta minimal berapa tahun terakhir?</p><div class="quiz-options"><label><input type="radio" name="q6" value="A"> A. 1 tahun</label><label><input type="radio" name="q6" value="B"> B. 2 tahun</label><label><input type="radio" name="q6" value="C"> C. 3 tahun</label><label><input type="radio" name="q6" value="D"> D. Tidak wajib diminta</label></div></div>
+          <div class="quiz-question" data-q="q7"><p>7/20: Manakah yang **bukan** merupakan Prinsip Akseptasi Wajib (Legalitas, Okupasi, Lokasi, Riwayat Klaim)?</p><div class="quiz-options"><label><input type="radio" name="q7" value="A"> A. Legalitas</label><label><input type="radio" name="q7" value="B"> B. Warna Cat Bangunan</label><label><input type="radio" name="q7" value="C"> C. Okupasi</label><label><input type="radio" name="q7" value="D"> D. Lokasi</label></div></div>
+          <div class="quiz-question" data-q="q8"><p>8/20: Foto Obyek Risiko wajib diambil/diminta minimal dari berapa sisi agar UW bisa menilai kondisi fisik?</p><div class="quiz-options"><label><input type="radio" name="q8" value="A"> A. 1 sisi luar</label><label><input type="radio" name="q8" value="B"> B. 2 sisi luar dan 1 sisi dalam</label><label><input type="radio" name="q8" value="C"> C. Minimal 4 sisi luar & dalam</label><label><input type="radio" name="q8" value="D"> D. Tidak wajib jika nilai kecil</label></div></div>
+          <div class="quiz-question" data-q="q9"><p>9/20: Selain Asuransi Harta Benda dan Kendaraan Bermotor, produk inti BCA Insurance lainnya adalah?</p><div class="quiz-options"><label><input type="radio" name="q9" value="A"> A. Asuransi Jiwa</label><label><input type="radio" name="q9" value="B"> B. Asuransi Kecelakaan Diri</label><label><input type="radio" name="q9" value="C"> C. Asuransi Perjalanan</label><label><input type="radio" name="q9" value="D"> D. Asuransi Kesehatan</label></div></div>
+          <div class="quiz-question" data-q="q10"><p>10/20: Peran utama Divisi Underwriting adalah?</p><div class="quiz-options"><label><input type="radio" name="q10" value="A"> A. Menerima Laporan Klaim</label><label><input type="radio" name="q10" value="B"> B. Menentukan apakah permohonan asuransi bisa diterima</label><label><input type="radio" name="q10" value="C"> C. Menjalin relasi dengan mitra bisnis</label><label><input type="radio" name="q10" value="D"> D. Melakukan Survey Penutupan</label></div></div>
+          <div class="quiz-question" data-q="q11"><p>11/20: Akuisisi adalah bentuk potongan tarif premi dalam bentuk?</p><div class="quiz-options"><label><input type="radio" name="q11" value="A"> A. Diskon, Komisi, dan/atau bentuk lainnya</label><label><input type="radio" name="q11" value="B"> B. Hanya potongan Premi bersih</label><label><input type="radio" name="q11" value="C"> C. Biaya administrasi polis</label><label><input type="radio" name="q11" value="D"> D. Biaya survey</label></div></div>
+          <div class="quiz-question" data-q="q12"><p>12/20: Jika Risiko Sangat Tinggi (*Non-Risk Appetite*), tindakan yang harus segera dilakukan adalah?</p><div class="quiz-options"><label><input type="radio" name="q12" value="A"> A. Langsung tolak permohonan</label><label><input type="radio" name="q12" value="B"> B. Meminta persetujuan Kepala Cabang</label><label><input type="radio" name="q12" value="C"> C. Lapor Underwriting untuk Survey Wajib</label><label><input type="radio" name="q12" value="D"> D. Menaikkan premi 50%</label></div></div>
+          <div class="quiz-question" data-q="q13"><p>13/20: Dokumen kunci yang harus dipastikan lengkap, benar, dan ditandatangani untuk *Final Submission* adalah?</p><div class="quiz-options"><label><input type="radio" name="q13" value="A"> A. Kartu Nama Marketing</label><label><input type="radio" name="q13" value="B"> B. Surat Permohonan Polis (SPPA/SPPP)</label><label><input type="radio" name="q13" value="C"> C. Slip Gaji Nasabah</label><label><input type="radio" name="q13" value="D"> D. Laporan Keuangan Nasabah</label></div></div>
+          <div class="quiz-question" data-q="q14"><p>14/20: Dalam negosiasi harga, *Deductible* dikenal juga sebagai?</p><div class="quiz-options"><label><input type="radio" name="q14" value="A"> A. Diskon Premi</label><label><input type="radio" name="q14" value="B"> B. Risiko Sendiri/Potongan Klaim</label><label><input type="radio" name="q14" value="C"> C. Biaya Survey</label><label><input type="radio" name="q14" value="D"> D. Biaya Materai</label></div></div>
+          <div class="quiz-question" data-q="q15"><p>15/20: Jika Loss Ratio Sangat Kecil (<50%) dan pembayaran lancar, tindakan yang disarankan adalah?</p><div class="quiz-options"><label><input type="radio" name="q15" value="A"> A. Langsung tolak perpanjangan</label><label><input type="radio" name="q15" value="B"> B. Menurunkan Rate Premi</label><label><input type="radio" name="q15" value="C"> C. Mengusulkan Review T/C (Rate, Deductible, Warranty)</label><label><input type="radio" name="q15" value="D"> D. Mengabaikannya</label></div></div>
+          <div class="quiz-question" data-q="q16"><p>16/20: Dua data kunci yang wajib ditanyakan saat kontak pertama dengan calon nasabah adalah Produk yang diinginkan dan...</p><div class="quiz-options"><label><input type="radio" name="q16" value="A"> A. Nilai Pertanggungan (TSI)</label><label><input type="radio" name="q16" value="B"> B. Nomor Rekening Nasabah</label><label><input type="radio" name="q16" value="C"> C. Nomor Polisi Kendaraan</label><label><input type="radio" name="q16" value="D"> D. Jenis Kelamin Nasabah</label></div></div>
+          <div class="quiz-question" data-q="q17"><p>17/20: Divisi manakah yang berperan dalam proses *salvage* dan *recovery* pasca kerugian?</p><div class="quiz-options"><label><input type="radio" name="q17" value="A"> A. Marketing</label><label><input type="radio" name="q17" value="B"> B. Klaim</label><label><input type="radio" name="q17" value="C"> C. Underwriting</label><label><input type="radio" name="q17" value="D"> D. Legal</label></div></div>
+          <div class="quiz-question" data-q="q18"><p>18/20: Penentuan rate premi penutupan asuransi mesin dipengaruhi oleh faktor-faktor berikut, **KECUALI**?</p><div class="quiz-options"><label><input type="radio" name="q18" value="A"> A. Usia mesin</label><label><input type="radio" name="q18" value="B"> B. Pabrik asal pembuat</label><label><input type="radio" name="q18" value="C"> C. Warna dasar mesin</label><label><input type="radio" name="q18" value="D"> D. Kondisi lingkungan (alam/cuaca)</label></div></div>
+          <div class="quiz-question" data-q="q19"><p>19/20: Langkah 'Pastikan keabsahan/legalitas calon nasabah' dikenal dengan istilah?</p><div class="quiz-options"><label><input type="radio" name="q19" value="A"> A. Know Your Client (KYC)</label><label><input type="radio" name="q19" value="B"> B. Site Survey</label><label><input type="radio" name="q19" value="C"> C. Loss History</label><label><input type="radio" name="q19" value="D"> D. Quotation</label></div></div>
+          <div class="quiz-question" data-q="q20"><p>20/20: Setelah semua dokumen lengkap, langkah terakhir Marketing adalah submit pengajuan melalui sistem/email resmi ke?</p><div class="quiz-options"><label><input type="radio" name="q20" value="A"> A. Bank BCA</label><label><input type="radio" name="q20" value="B"> B. OJK</label><label><input type="radio" name="q20" value="C"> C. Underwriting</label><label><input type="radio" name="q20" value="D"> D. Unit Klaim</label></div></div>
+          
+          <button type="submit" class="btn-next" id="submitQuiz"><i class="material-icons">task_alt</i> Kirim Jawaban & Lihat Hasil</button>
+        </form>
+
+        <div id="quizResult" style="display:none;"></div>
+        <button id="restartQuiz" class="btn-reset" style="display:none;"><i class="material-icons">undo</i> Ulangi Quiz</button>
+        <button id="backToSOP" class="btn-next" style="width: auto; margin-top: 20px;"><i class="material-icons">assignment</i> Kembali ke SOP Checklist</button>
+      </div>
+          </main>
+  </div>
+</div>
+
+<script>
+// Logic Persistence for SOP Checklist
+const PREFIX = 'sop_marketing_full_v12_'; // Updated version prefix
+function save(k,v){ try{ localStorage.setItem(PREFIX+k, JSON.stringify(v)); }catch(e){} }
+function load(k,def){ try{ const v=localStorage.getItem(PREFIX+k); return v?JSON.parse(v):def;}catch(e){return def;} }
+
+// --- VIEW MANAGEMENT LOGIC ---
+const containers = {
+    sopContainer: document.getElementById('sopContainer'),
+    quizContainer: document.getElementById('quizContainer'),
+    focusContainer: document.getElementById('focusContainer')
+};
+
+function setActiveView(viewId, anchorId = null) {
+    let title, subtitle;
+
+    // 1. Hide all containers
+    Object.values(containers).forEach(c => c.style.display = 'none');
+    document.getElementById('navSOP').querySelectorAll('.navlink').forEach(link => link.classList.remove('active'));
+    document.getElementById('navFocus').querySelectorAll('.navlink').forEach(link => link.classList.remove('active'));
+
+
+    // 2. Show the active container and set header/nav state
+    if (viewId === 'sopContainer') {
+        containers.sopContainer.style.display = 'block';
+        title = 'MARS (MARKETING ACCEPTANCE READINESS SYSTEM)';
+        subtitle = 'Panduan Cepat dan Uji Kompetensi Prosedur Wajib (Edisi September 2024).';
+        // Highlight SOP link if scrolling to anchor
+        if (anchorId) {
+            const activeSOPLink = document.querySelector(`a[href="#${anchorId}"]`);
+            if(activeSOPLink) activeSOPLink.classList.add('active');
+        }
+    } else if (viewId === 'quizContainer') {
+        containers.quizContainer.style.display = 'block';
+        title = 'UJI KOMPETENSI WAJIB MARKETING';
+        subtitle = 'Uji Pemahaman Anda. Minimal nilai 80% (16/20) untuk lulus.';
+    } else if (viewId === 'focusContainer') {
+        containers.focusContainer.style.display = 'block';
+        title = 'FOKUS MATERI: PERAN & BATASAN WAJIB MARKETING';
+        subtitle = 'Ringkasan esensial dari Pedoman Akseptasi dan Struktur Divisi Marketing.';
+        
+        // Highlight active Focus link
+        const activeFocusLink = document.querySelector(`[data-anchor="${anchorId}"]`);
+        if(activeFocusLink) activeFocusLink.classList.add('active');
+    }
+    
+    // 3. Update Header
+    document.getElementById('pageTitle').textContent = title;
+    document.getElementById('pageSubtitle').textContent = subtitle;
+
+    // 4. Scroll to top or specific anchor
+    if (anchorId) {
+        requestAnimationFrame(() => {
+            const targetElement = document.getElementById(anchorId);
+            if (targetElement) {
+                // Adjust for sticky header/progress bar
+                const offset = viewId === 'sopContainer' ? document.querySelector('.progress-wrap').offsetHeight + 20 : 0; 
+                window.scrollTo({
+                    top: targetElement.offsetTop - offset,
+                    behavior: 'smooth'
+                });
+            } else {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+// --- SOP CHECKLIST LOGIC ---
+function initCheckboxes(){
+  document.querySelectorAll('input[type=checkbox][data-key]').forEach(cb=>{
+    const key = cb.getAttribute('data-key');
+    cb.checked = !!load(key,false);
+    cb.addEventListener('change', ()=>{ save(key, cb.checked); refreshProgress(); });
+  });
+}
+
+function getAllKeys(){
+  return Array.from(document.querySelectorAll('#sopContainer input[type=checkbox][data-key]')).map(i=>i.getAttribute('data-key'));
+}
+
+function refreshProgress(){
+  const keys = getAllKeys();
+  const total = keys.length; 
+  const done = keys.filter(k=> !!load(k,false)).length;
+  const pct = total===0?0:Math.round((done/total)*100);
+  
+  const progressBar = document.querySelector('.progress > i');
+  const globalPercent = document.getElementById('globalPercent');
+  const summaryPercent = document.getElementById('summary-percent');
+  const goToQuizButton = document.getElementById('goToQuiz');
+
+  if (progressBar && globalPercent && summaryPercent) {
+    progressBar.style.width = pct + '%'; 
+    globalPercent.textContent = `${pct}% (${done}/${total})`; 
+    summaryPercent.textContent = `${pct}%`;
+
+    globalPercent.style.color = pct === 100 ? 'var(--success)' : 'var(--accent)';
+    summaryPercent.style.color = pct === 100 ? 'var(--success)' : 'var(--accent)';
+  }
+
+    if (goToQuizButton) {
+        if (pct === 100) {
+            goToQuizButton.disabled = false;
+            goToQuizButton.innerHTML = '<i class="material-icons">check_circle</i> Uji Kompetensi Akseptasi (100% Tuntas)';
+        } else {
+            goToQuizButton.disabled = true;
+            goToQuizButton.innerHTML = `<i class="material-icons">lock</i> Uji Kompetensi Akseptasi (${pct}% Belum Tuntas)`;
+        }
+    }
+  return pct;
+}
+
+function resetAll(){
+  if(!confirm('Yakin ingin mereset seluruh progress checklist untuk memulai kasus nasabah baru? Ini tidak dapat dibatalkan.')) return;
+  document.querySelectorAll('input[type=checkbox][data-key]').forEach(cb=>{
+    const key = cb.getAttribute('data-key');
+    cb.checked = false;
+    save(key,false);
+  });
+  refreshProgress();
+}
+
+
+// --- QUIZ LOGIC ---
+const ANSWERS = {
+    q1: "B", q2: "B", q3: "C", q4: "B", q5: "C", 
+    q6: "C", q7: "B", q8: "C", q9: "B", q10: "B", 
+    q11: "A", q12: "C", q13: "B", q14: "B", q15: "C", 
+    q16: "A", q17: "B", q18: "C", q19: "A", q20: "C"
+};
+const MIN_PASS_SCORE = 16;
+const MAX_SCORE = 20;
+
+function handleSubmitQuiz(event) {
+    event.preventDefault();
+    let score = 0;
+    const form = document.getElementById('quizForm');
+    const resultDiv = document.getElementById('quizResult');
+    const questions = form.querySelectorAll('.quiz-question');
+
+    questions.forEach((q, index) => {
+        const questionName = q.getAttribute('data-q'); 
+        const selectedOption = form.querySelector(`input[name="${questionName}"]:checked`);
+        const correctAnswerKey = ANSWERS[questionName];
+        
+        q.classList.remove('wrong-answer');
+        q.querySelectorAll('.correct-answer-feedback').forEach(f => f.remove());
+
+        if (selectedOption) {
+            const selectedValue = selectedOption.value;
+            if (selectedValue === correctAnswerKey) {
+                score++;
+            } else {
+                q.classList.add('wrong-answer');
+            }
+        } else {
+            q.classList.add('wrong-answer');
+        }
+
+        const correctAnswerLabel = form.querySelector(`input[name="${questionName}"][value="${correctAnswerKey}"]`).closest('label');
+        const feedbackMessage = `Jawaban Benar: ${correctAnswerLabel.textContent.trim().substring(2).trim()}`;
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = 'correct-answer-feedback';
+        feedbackDiv.innerHTML = `<i class="material-icons" style="font-size: 16px;">check_circle</i> Jawaban Benar: ${feedbackMessage}`;
+        q.appendChild(feedbackDiv);
+        
+        form.querySelectorAll(`input[name="${questionName}"]`).forEach(radio => {
+             const label = radio.closest('label');
+             label.style.border = ''; 
+             if (radio.value === selectedOption?.value) {
+                 label.style.border = radio.value === correctAnswerKey ? '2px solid var(--success)' : '2px solid var(--danger)';
+                 label.style.backgroundColor = radio.value === correctAnswerKey ? '#e6fff0' : '#fff0f0';
+             } else if (radio.value === correctAnswerKey) {
+                 label.style.border = '1px dashed var(--success)';
+             } else {
+                 label.style.backgroundColor = '#f8faff';
+             }
+             radio.disabled = true; 
+        });
+
+        q.style.borderLeft = (selectedOption && selectedOption.value === correctAnswerKey) ? '5px solid var(--success)' : '5px solid var(--danger)';
+    });
+
+
+    const percent = (score / MAX_SCORE) * 100;
+    const isPassed = score >= MIN_PASS_SCORE;
+
+    resultDiv.style.display = 'block';
+    resultDiv.textContent = `Nilai Akhir: ${score} / ${MAX_SCORE} (${percent.toFixed(0)}%)`;
+
+    if (isPassed) {
+        resultDiv.className = 'result-pass';
+        resultDiv.innerHTML += `<br><strong>LULUS KOMPETENSI!</strong> Anda telah memenuhi standar Akseptasi Wajib.`;
+        save('quiz_passed', true);
+    } else {
+        resultDiv.className = 'result-fail';
+        resultDiv.innerHTML += `<br><strong>BELUM LULUS.</strong> Silakan pelajari kembali materi dan ulangi Uji Kompetensi.`;
+        save('quiz_passed', false);
+    }
+    
+    document.getElementById('submitQuiz').style.display = 'none';
+    document.getElementById('restartQuiz').style.display = 'block';
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function handleRestartQuiz() {
+    const form = document.getElementById('quizForm');
+    form.reset();
+    document.getElementById('quizResult').style.display = 'none';
+    document.getElementById('restartQuiz').style.display = 'none';
+    document.getElementById('submitQuiz').style.display = 'block';
+    
+    form.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = false);
+    form.querySelectorAll('.quiz-question').forEach(q => {
+        q.style.borderLeft = '5px solid var(--accent)';
+        q.querySelectorAll('.correct-answer-feedback').forEach(f => f.remove());
+    });
+    form.querySelectorAll('.quiz-options label').forEach(label => {
+         label.style.border = '1px solid #e0e7f1';
+         label.style.backgroundColor = '#f8faff';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- NAVIGATION HANDLER FIX ---
+function goToQuizPage() {
+    const pct = refreshProgress();
+    if (pct < 100) {
+        alert('Mohon lengkapi seluruh 22 checklist wajib (100%) sebelum melanjutkan ke Uji Kompetensi.');
+        return; 
+    }
+    setActiveView('quizContainer');
+}
+
+function goToSOPPage(anchorId = 'informasi-penting') {
+    setActiveView('sopContainer', anchorId);
+}
+
+function goToFocusPage(anchorId = 'fokus-struktur') {
+    setActiveView('focusContainer', anchorId);
+}
+
+
+// --- Document Ready ---
+document.addEventListener('DOMContentLoaded', ()=>{
+  initCheckboxes();
+  refreshProgress(); 
+  
+  goToSOPPage();
+  
+  // Attach event listeners
+  document.getElementById('btnReset').addEventListener('click', resetAll);
+  document.getElementById('goToQuiz').addEventListener('click', goToQuizPage);
+  document.getElementById('submitQuiz').addEventListener('click', handleSubmitQuiz); 
+  document.getElementById('restartQuiz').addEventListener('click', handleRestartQuiz);
+  document.getElementById('backToSOP').addEventListener('click', goToSOPPage);
+  document.getElementById('backToSOPFromFocus').addEventListener('click', goToSOPPage);
+
+  // Smooth scroll for SOP navigation links
+  document.querySelectorAll('#navSOP .navlink').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1); 
+        goToSOPPage(targetId); 
+    });
+  });
+  
+  // Navigation for Focus Links
+  document.querySelectorAll('#navFocus .navlink').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const anchorId = this.getAttribute('data-anchor');
+        goToFocusPage(anchorId);
+    });
+  });
+});
+</script>
+</body>
+</html>
